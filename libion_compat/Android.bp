@@ -1,0 +1,19 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// libion API for the 5.4-era vendor blobs and HALs on the 6.1 kernel, which has
+// no /dev/ion: every allocation is served from the Qualcomm DMA-BUF heaps.
+// Blobs are pointed at it with replace_needed('libion.so', 'libion_compat.so').
+cc_library_shared {
+    name: "libion_compat",
+    vendor: true,
+    srcs: ["ion_compat.cpp"],
+    export_include_dirs: ["include"],
+    shared_libs: [
+        "libdmabufheap",
+        "liblog",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
