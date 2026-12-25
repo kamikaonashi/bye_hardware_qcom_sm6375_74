@@ -1,0 +1,7 @@
+soong_namespace {
+    imports: [
+        "vendor/qcom/opensource/commonsys-intf/display",
+        // sm6375 display HAL builds libgralloc.qti/libqdMetaData/libdisplayconfig.qti
+        // itself (gralloc4); the old vendor/qcom/opensource/display copies would clash.
+    ],
+}
